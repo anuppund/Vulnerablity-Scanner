@@ -1,0 +1,34 @@
+version: "3.9"
+
+services:
+  webvulnscan:
+    build: .
+    image: webvulnscan:latest
+    volumes:
+      - ./reports:/app/reports
+      - ./history:/app/history
+      - ./config:/app/config:ro
+      - ./data:/app/data:ro
+    environment:
+      - WVS_LOG_LEVEL=INFO
+    # Example: docker compose run webvulnscan scan -u https://your-authorized-target.com
+    entrypoint: ["webvulnscan"]
+
+  api:
+    build: .
+    image: webvulnscan:latest
+    command: ["serve", "--host", "0.0.0.0", "--port", "8080"]
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./reports:/app/reports
+      - ./history:/app/history
+
+  dashboard:
+    build: .
+    image: webvulnscan:latest
+    command: ["dashboard", "--host", "0.0.0.0", "--port", "5000"]
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./history:/app/history

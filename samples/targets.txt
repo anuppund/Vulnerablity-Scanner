@@ -1,0 +1,11 @@
+# Sample targets for authorized testing only
+# Use dedicated vulnerable apps in isolated lab environments:
+#
+# OWASP Juice Shop (local): http://localhost:3000
+# DVWA (local): http://localhost/dvwa
+# WebGoat (local): http://localhost:8080/WebGoat
+#
+# NEVER add production/third-party URLs without written permission.
+
+http://localhost:3000
+http://127.0.0.1:8080

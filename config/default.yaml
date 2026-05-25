@@ -1,0 +1,100 @@
+# WebVulnScan default configuration
+# Override via CLI flags, environment variables (WVS_*), or custom config file
+
+scanner:
+  name: WebVulnScan
+  version: "1.0.0"
+  user_agent: "WebVulnScan/1.0 (Authorized Security Assessment; +https://github.com/your-org/webvulnscan)"
+
+scan:
+  max_depth: 3
+  max_pages: 100
+  max_threads: 20
+  request_timeout: 15
+  connect_timeout: 10
+  rate_limit_delay: 0.1
+  max_retries: 3
+  retry_backoff: 1.5
+  follow_redirects: true
+  max_redirects: 10
+  verify_ssl: true
+  respect_robots_txt: false
+
+modules:
+  recon: true
+  crawl: true
+  sql_injection: true
+  xss: true
+  headers: true
+  sensitive_files: true
+  ssl_tls: true
+  port_scan: true
+  auth_weakness: true
+  misconfiguration: true
+  fingerprint: true
+  waf_detection: true
+
+crawl:
+  same_domain_only: true
+  discover_forms: true
+  discover_parameters: true
+  extensions:
+    - html
+    - htm
+    - php
+    - asp
+    - aspx
+    - jsp
+    - js
+    - json
+
+ports:
+  common_ports:
+    - 21
+    - 22
+    - 23
+    - 25
+    - 53
+    - 80
+    - 110
+    - 143
+    - 443
+    - 445
+    - 3306
+    - 3389
+    - 5432
+    - 6379
+    - 8080
+    - 8443
+    - 9200
+  scan_timeout: 3
+
+reporting:
+  output_dir: ./reports
+  history_dir: ./history
+  formats:
+    - html
+    - json
+  include_evidence: true
+  include_remediation: true
+
+logging:
+  level: INFO
+  file: ./logs/webvulnscan.log
+  verbose: false
+
+api:
+  enabled: false
+  host: 127.0.0.1
+  port: 8080
+
+dashboard:
+  enabled: false
+  host: 127.0.0.1
+  port: 5000
+
+wordlists:
+  directories: ./data/wordlists/directories.txt
+  sensitive_files: ./data/wordlists/sensitive_files.txt
+  sql_payloads: ./data/payloads/sql_detection.txt
+  xss_payloads: ./data/payloads/xss_detection.txt

